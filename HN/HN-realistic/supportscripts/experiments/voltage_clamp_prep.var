@@ -1,0 +1,33 @@
+# voltage_clamp_prep:  variable is voltage_clamp_prep
+#   Does constant clamp at vc1_value for vc1_Ton seconds, and then
+#   does triangle voltage from vc2_value to vc2_triamax in vc2_steptime seconds.
+#   At the conclusion, HSolve is no good and simulation must be reset, so
+#   another experiment may not be run immediately afterwards.
+
+# should we use HSolve?  Another boolean to say yes or no.
+
+voltage_clamp_useHSolve  int    0
+
+# The path to use to set up Hsolve and what HSolve should solve.
+
+voltage_clamp_HSpath  str     /cell/solve
+voltage_clamp_HSsolve str     /cell/##[][TYPE=compartment]
+
+# what integration method should we use?  Make sure to pick a sensible one.
+
+voltage_clamp_intmeth  int    11  
+
+# what path should we clamp?
+
+voltage_clamp_path     str    /cell/soma
+
+# vc1_Ton       :  how long to clamp at first value, in seconds
+vc1_Ton               float   1.0     # one second is shown here
+# vc1_value     :  what value to clamp at, in volts
+vc1_value             float  -0.010   # negative ten millivolts is shown here
+# vc2_value     :  what value to to start triangle wave at, in volts
+vc2_value             float  -0.010  # negative ten millivolts is shown here
+# vc2_triamax   :  what value to step up to, in volts
+vc2_triamax           float  -0.015  # negative 15 millivolts is shown here
+# vc2_steptime  :  how long it should take to step up, in seconds
+vc2_steptime          float   1.0     # one second is shown here

@@ -1,0 +1,79 @@
+// genesis
+
+// experimental parameters
+
+float soma_inject      =              1.0e-9;
+
+// set passive parameters
+
+float RM = 1.655;
+float RA = 1.0;
+float CM = 0.0242;
+float ELEAK = -0.0525;
+float EREST_ACT = -0.0525;
+
+// set channel conductance parameters - units are S/m^2
+// an * indicates that a channel is actually present in that structure
+
+float G_K1_HN4_soma     =                 600;  // *
+float G_K2_HN4_soma     =                 300;  // *
+float G_A_HN4_soma      =                 500;  // *
+float G_Na_HN4_soma     =                   0; 
+float G_h_HN4_soma      =                   0;
+float G_P_HN4_soma      =                   0;
+float G_CaF_HN4_soma    =                   0;
+float G_CaS_HN4_soma    =                   0;
+
+float G_K1_HN4_dendrite  =                  0;
+float G_K2_HN4_dendrite  =                  0;
+float G_A_HN4_dendrite   =                  0;
+float G_Na_HN4_dendrite  =                  0;
+float G_h_HN4_dendrite   =                  0;
+float G_P_HN4_dendrite   =                  0;
+float G_CaF_HN4_dendrite =                  0;  // *
+float G_CaS_HN4_dendrite =                  0;  // *
+
+float G_K1_HN4_neurite  =                 600;  // *
+float G_K2_HN4_neurite  =                 300;  // *
+float G_A_HN4_neurite   =                 500;  // *
+float G_Na_HN4_neurite  =                2000;  // *
+float G_h_HN4_neurite   =                   0;  // *
+float G_P_HN4_neurite   =                   0;  // *
+float G_CaF_HN4_neurite =                   0;  // *
+float G_CaS_HN4_neurite =                   0;  // *
+
+float G_K1_HN4_neurax1  =                 600;  // *
+float G_K2_HN4_neurax1  =                 300;  // *
+float G_A_HN4_neurax1   =                 500;  // *
+float G_Na_HN4_neurax1  =                   0;  // *
+float G_h_HN4_neurax1   =                   0;  // *
+float G_P_HN4_neurax1   =                   0;  // *
+float G_CaF_HN4_neurax1 =                   0;  // *
+float G_CaS_HN4_neurax1 =                   0;  // *
+
+float G_K1_HN4_neurax2  =                 600;  // *
+float G_K2_HN4_neurax2  =                 300;  // *
+float G_A_HN4_neurax2   =                 500;  // *
+float G_Na_HN4_neurax2  =                2000;  // *
+float G_h_HN4_neurax2   =                   0;  // *
+float G_P_HN4_neurax2   =                   0;  // *
+float G_CaF_HN4_neurax2 =                   0;  // *
+float G_CaS_HN4_neurax2 =                   0;  // *
+
+float G_K1_HN4_neurax3  =                 600;  // *
+float G_K2_HN4_neurax3  =                 300;  // *
+float G_A_HN4_neurax3   =                 500;  // *
+float G_Na_HN4_neurax3  =                2000;  // *
+float G_h_HN4_neurax3   =                   0;  // *
+float G_P_HN4_neurax3   =                   0;  // *
+float G_CaF_HN4_neurax3 =                   0;  // *
+float G_CaS_HN4_neurax3 =                   0;  // *
+
+float G_K1_HN4_axon     =                 600;  // *
+float G_K2_HN4_axon     =                 300;  // *
+float G_A_HN4_axon      =                 500;  // *
+float G_Na_HN4_axon     =                2000;  // *
+float G_h_HN4_axon      =                   0;
+float G_P_HN4_axon      =                   0;
+float G_CaF_HN4_axon    =                   0;
+float G_CaS_HN4_axon    =                   0;

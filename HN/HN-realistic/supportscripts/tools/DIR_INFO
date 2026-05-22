@@ -1,0 +1,6 @@
+BLOCK vclamp_tools
+	type:  prototype
+	pars:  
+	incl:  vclamp_tools.g
+	func:
+	reqs:

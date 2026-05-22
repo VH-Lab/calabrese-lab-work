@@ -1,0 +1,1196 @@
+%!PS-Adobe-3.0 
+%%Creator: MATLAB, The Mathworks, Inc.
+%%Title: print/AW6neurite.ps
+%%CreationDate: 01/28/99  17:24:03
+%%DocumentNeededFonts: Helvetica
+%%DocumentProcessColors: Cyan Magenta Yellow Black
+%%LanguageLevel: 2
+%%Pages: (atend)
+%%BoundingBox: (atend)
+%%EndComments
+
+%%BeginProlog
+
+% MathWorks dictionary
+/MathWorks 160 dict begin
+
+% definition operators
+/bdef {bind def} bind def
+/ldef {load def} bind def
+/xdef {exch def} bdef
+/xstore {exch store} bdef
+
+% operator abbreviations
+/c  /clip ldef
+/cc /concat ldef
+/cp /closepath ldef
+/gr /grestore ldef
+/gs /gsave ldef
+/mt /moveto ldef
+/np /newpath ldef
+/cm /currentmatrix ldef
+/sm /setmatrix ldef
+/rc {rectclip} bdef
+/rf {rectfill} bdef
+/rm /rmoveto ldef
+/rl /rlineto ldef
+/s /show ldef
+/sc {setcmykcolor} bdef
+/sr /setrgbcolor ldef
+/sg /setgray ldef
+/w /setlinewidth ldef
+/j /setlinejoin ldef
+/cap /setlinecap ldef
+
+% page state control
+/pgsv () def
+/bpage {/pgsv save def} bdef
+/epage {pgsv restore} bdef
+/bplot /gsave ldef
+/eplot {stroke grestore} bdef
+
+% orientation switch
+/portraitMode 	0 def
+/landscapeMode 	1 def
+
+% coordinate system mappings
+/dpi2point 0 def
+
+% font control
+/FontSize 0 def
+/FMS {
+	/FontSize xstore		%save size off stack
+	findfont
+	[FontSize 0 0 FontSize neg 0 0]
+	makefont
+	setfont
+	}bdef
+
+/reencode {
+exch dup where
+{pop load} {pop StandardEncoding} ifelse
+exch
+dup 3 1 roll
+findfont dup length dict begin
+  { 1 index /FID ne {def}{pop pop} ifelse } forall
+  /Encoding exch def
+  currentdict
+end
+definefont pop
+} bdef
+
+/isroman {
+findfont /CharStrings get
+/Agrave known
+} bdef
+
+/FMSR {
+3 1 roll 1 index
+dup isroman
+{reencode} {pop pop} ifelse
+exch FMS
+} bdef
+
+/csm {
+	1 dpi2point div -1 dpi2point div scale
+	neg translate
+	landscapeMode eq {90 rotate} if
+	} bdef
+
+% line types: solid, dotted, dashed, dotdash
+/SO { [] 0 setdash } bdef
+/DO { [.5 dpi2point mul 4 dpi2point mul] 0 setdash } bdef
+/DA { [6 dpi2point mul] 0 setdash } bdef
+/DD { [.5 dpi2point mul 4 dpi2point mul 6 dpi2point mul 4 dpi2point mul] 0 setdash } bdef
+
+% macros for lines and objects
+/L {
+	lineto
+	stroke
+	} bdef
+/MP {
+	3 1 roll moveto
+	1 sub {rlineto} repeat
+	} bdef
+/AP {
+	{rlineto} repeat
+	} bdef
+/PP {
+	closepath eofill
+	} bdef
+/DP {
+	closepath stroke
+	} bdef
+/MR {
+	4 -2 roll moveto
+	dup  0 exch rlineto
+	exch 0 rlineto
+	neg  0 exch rlineto
+	closepath
+	} bdef
+/FR {
+	MR stroke
+	} bdef
+/PR {
+	MR fill
+	} bdef
+/L1i {
+	{ currentfile picstr readhexstring pop } image
+	} bdef
+
+/tMatrix matrix def
+/MakeOval {
+	newpath
+	tMatrix currentmatrix pop
+	translate scale
+	0 0 1 0 360 arc
+	tMatrix setmatrix
+	} bdef
+/FO {
+	MakeOval
+	stroke
+	} bdef
+/PO {
+	MakeOval
+	fill
+	} bdef
+
+/PD {
+	currentlinecap 1 setlinecap 3 1 roll 2 copy moveto lineto stroke setlinecap
+	} bdef
+
+/FA {
+	newpath
+	tMatrix currentmatrix pop
+	translate scale
+	0 0 1 5 -2 roll arc
+	tMatrix setmatrix
+	stroke
+	} bdef
+/PA {
+	newpath
+	tMatrix currentmatrix pop
+	translate 0 0 moveto scale
+	0 0 1 5 -2 roll arc
+	closepath
+	tMatrix setmatrix
+	fill
+	} bdef
+
+/FAn {
+	newpath
+	tMatrix currentmatrix pop
+	translate scale
+	0 0 1 5 -2 roll arcn
+	tMatrix setmatrix
+	stroke
+	} bdef
+/PAn {
+	newpath
+	tMatrix currentmatrix pop
+	translate 0 0 moveto scale
+	0 0 1 5 -2 roll arcn
+	closepath
+	tMatrix setmatrix
+	fill
+	} bdef
+
+/MRR {
+	/vradius xdef
+	/hradius xdef
+	/lry xdef
+	/lrx xdef
+	/uly xdef
+	/ulx xdef
+	newpath
+	tMatrix currentmatrix pop
+	ulx hradius add uly vradius add translate
+	hradius vradius scale
+	0 0 1 180 270 arc 
+	tMatrix setmatrix
+	lrx hradius sub uly vradius add translate
+	hradius vradius scale
+	0 0 1 270 360 arc
+	tMatrix setmatrix
+	lrx hradius sub lry vradius sub translate
+	hradius vradius scale
+	0 0 1 0 90 arc
+	tMatrix setmatrix
+	ulx hradius add lry vradius sub translate
+	hradius vradius scale
+	0 0 1 90 180 arc
+	tMatrix setmatrix
+	closepath
+	} bdef
+/FRR {
+	MRR stroke } bdef
+/PRR {
+	MRR fill } bdef
+
+/MlrRR {
+	/lry xdef
+	/lrx xdef
+	/uly xdef
+	/ulx xdef
+	/rad lry uly sub 2 div def
+	newpath
+	tMatrix currentmatrix pop
+	ulx rad add uly rad add translate
+	rad rad scale
+	0 0 1 90 270 arc
+	tMatrix setmatrix
+	lrx rad sub lry rad sub translate
+	rad rad scale
+	0 0 1 270 90 arc
+	tMatrix setmatrix
+	closepath
+	} bdef
+/FlrRR {
+	MlrRR stroke } bdef
+/PlrRR {
+	MlrRR fill } bdef
+
+/MtbRR {
+	/lry xdef
+	/lrx xdef
+	/uly xdef
+	/ulx xdef
+	/rad lrx ulx sub 2 div def
+	newpath
+	tMatrix currentmatrix pop
+	ulx rad add uly rad add translate
+	rad rad scale
+	0 0 1 180 360 arc
+	tMatrix setmatrix
+	lrx rad sub lry rad sub translate
+	rad rad scale
+	0 0 1 0 180 arc
+	tMatrix setmatrix
+	closepath
+	} bdef
+/FtbRR {
+	MtbRR stroke } bdef
+/PtbRR {
+	MtbRR fill } bdef
+
+currentdict end def
+%%EndProlog
+
+%%BeginSetup
+MathWorks begin
+
+0 cap
+
+end
+%%EndSetup
+
+%%Page: 1 1
+%%BeginPageSetup
+%%PageBoundingBox:   205   115   390   693
+MathWorks begin
+bpage
+%%EndPageSetup
+
+%%BeginObject: obj1
+bplot
+
+/dpi2point 12 def
+portraitMode 2460 8652 csm
+
+    0   331  2229  6937 rc
+89 dict begin %Colortable dictionary
+/c0 { 0 0 0 sr} bdef
+/c1 { 1 1 1 sr} bdef
+/c2 { 1 0 0 sr} bdef
+/c3 { 0 1 0 sr} bdef
+/c4 { 0 0 1 sr} bdef
+/c5 { 1 1 0 sr} bdef
+/c6 { 1 0 1 sr} bdef
+/c7 { 0 1 1 sr} bdef
+1 j
+1 sg
+   0    0 2410 7812 rf
+6 w
+0 550 1866 0 0 -550 313 1135 4 MP
+PP
+-1866 0 0 550 1866 0 0 -550 313 1135 5 MP stroke
+4 w
+DO
+SO
+6 w
+0 sg
+ 313 1135 mt 2179 1135 L
+ 313  585 mt 2179  585 L
+ 313 1135 mt  313  585 L
+2179 1135 mt 2179  585 L
+ 313 1135 mt 2179 1135 L
+ 313 1135 mt  313  585 L
+ 591 1135 mt  591 1116 L
+ 591  585 mt  591  604 L
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+ 441 1281 mt 
+(25.57) s
+1032 1135 mt 1032 1116 L
+1032  585 mt 1032  604 L
+ 882 1281 mt 
+(25.58) s
+1473 1135 mt 1473 1116 L
+1473  585 mt 1473  604 L
+1323 1281 mt 
+(25.59) s
+1914 1135 mt 1914 1116 L
+1914  585 mt 1914  604 L
+1798 1281 mt 
+(25.6) s
+ 313 1104 mt  332 1104 L
+2179 1104 mt 2160 1104 L
+ -25 1148 mt 
+(-0.06) s
+ 313  960 mt  332  960 L
+2179  960 mt 2160  960 L
+ -25 1004 mt 
+(-0.04) s
+ 313  816 mt  332  816 L
+2179  816 mt 2160  816 L
+ -25  860 mt 
+(-0.02) s
+ 313  672 mt  332  672 L
+2179  672 mt 2160  672 L
+ 212  716 mt 
+(0) s
+ 313 1135 mt 2179 1135 L
+ 313  585 mt 2179  585 L
+ 313 1135 mt  313  585 L
+2179 1135 mt 2179  585 L
+gs 313 585 1867 551 rc
+/c8 { 0.000000 0.000000 1.000000 sr} bdef
+c8
+8 0 17 0 18 -1 18 0 17 0 18 0 18 -1 17 0 
+18 0 18 0 17 0 18 -1 17 0 18 0 18 0 17 -1 
+18 0 18 0 17 0 18 0 17 -1 18 0 18 0 17 0 
+18 0 18 -1 17 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 0 17 0 18 0 17 0 
+18 1 18 0 17 0 18 1 18 0 17 1 18 0 17 1 
+18 1 18 0 17 1 18 2 18 1 17 1 18 2 17 2 
+18 2 18 2 17 3 18 2 18 4 17 3 18 4 18 4 
+17 5 18 6 17 6 18 7 18 8 17 9 18 10 18 12 
+17 13 18 15 17 17 18 19 18 22 17 24 18 26 18 25 
+17 23 18 17 17 5 18 -12 18 -40 17 -60 18 -48 18 -33 
+17 -20 18 -9 18 -4 17 -3 18 -2 17 -2 18 -2 18 -2 
+17 -1 18 -1 18 -2 17 -1 18 -1 17 -1 18 -1 18 -1 
+17 0 18 -1 18 -1 17 -1 18 -1 17 0 18 -1 18 -1 
+17 0 18 -1 18 -1 17 0 18 -1 18 0 17 -1 18 0 
+17 -1 18 0 18 -1 17 0 18 -1 18 0 17 -1 18 0 
+17 -1 18 0 18 -1 17 0 18 -1 18 0 17 -1 18 0 
+17 0 18 -1 18 0 17 -1 18 0 18 0 17 -1 18 0 
+18 0 17 -1 18 0 17 -1 17 0 18 0 17 -1 18 0 
+18 0 17 -1 5 0 -100 982 156 MP stroke
+
+gr 
+c8
+0 sg
+ 536  490 mt 
+(Neurite Membrane Voltage) s
+1 sg
+0 550 1866 0 0 -550 313 1862 4 MP
+PP
+-1866 0 0 550 1866 0 0 -550 313 1862 5 MP stroke
+4 w
+DO
+SO
+6 w
+0 sg
+ 313 1862 mt 2179 1862 L
+ 313 1312 mt 2179 1312 L
+ 313 1862 mt  313 1312 L
+2179 1862 mt 2179 1312 L
+ 313 1862 mt 2179 1862 L
+ 313 1862 mt  313 1312 L
+ 591 1862 mt  591 1843 L
+ 591 1312 mt  591 1331 L
+ 441 2008 mt 
+(25.57) s
+1032 1862 mt 1032 1843 L
+1032 1312 mt 1032 1331 L
+ 882 2008 mt 
+(25.58) s
+1473 1862 mt 1473 1843 L
+1473 1312 mt 1473 1331 L
+1323 2008 mt 
+(25.59) s
+1914 1862 mt 1914 1843 L
+1914 1312 mt 1914 1331 L
+1798 2008 mt 
+(25.6) s
+ 313 1862 mt  332 1862 L
+2179 1862 mt 2160 1862 L
+ 212 1906 mt 
+(0) s
+ 313 1587 mt  332 1587 L
+2179 1587 mt 2160 1587 L
+ 112 1631 mt 
+(0.5) s
+ 313 1312 mt  332 1312 L
+2179 1312 mt 2160 1312 L
+ 212 1356 mt 
+(1) s
+ 313 1258 mt 
+(x 10) s
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 80 FMSR
+
+ 539 1184 mt 
+(-10) s
+ 313 1862 mt 2179 1862 L
+ 313 1312 mt 2179 1312 L
+ 313 1862 mt  313 1312 L
+2179 1862 mt 2179 1312 L
+gs 313 1312 1867 551 rc
+c8
+8 0 17 0 18 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 17 1 18 0 18 0 17 0 
+18 0 18 0 17 1 18 0 17 0 18 0 18 0 17 1 
+18 0 18 0 17 0 18 1 17 0 18 0 18 1 17 0 
+18 1 18 0 17 0 18 1 18 0 17 1 18 1 17 0 
+18 1 18 1 17 1 18 0 18 1 17 1 18 2 17 1 
+18 1 18 1 17 2 18 1 18 2 17 2 18 2 17 2 
+18 3 18 2 17 3 18 3 18 4 17 4 18 4 18 5 
+17 5 18 6 17 6 18 8 18 8 17 9 18 10 18 11 
+17 12 18 14 17 15 18 15 18 14 17 12 18 4 18 -7 
+17 -26 18 -44 17 -54 18 -44 18 -22 17 -6 18 -2 18 -1 
+17 -1 18 0 18 0 17 0 18 0 17 0 18 0 18 0 
+17 0 18 0 18 0 17 0 18 -1 17 0 18 0 18 0 
+17 0 18 0 18 0 17 0 18 0 17 0 18 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+18 0 17 0 18 0 17 0 17 0 18 0 17 0 18 0 
+18 0 17 0 5 0 -100 1861 156 MP stroke
+
+gr 
+c8
+0 sg
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  57 1759 mt  -90 rotate
+(I) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 96 FMSR
+
+ 117 1726 mt  -90 rotate
+(K1) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  57 1609 mt  -90 rotate
+( \(A\)) s
+90 rotate
+1 sg
+0 550 1866 0 0 -550 313 2589 4 MP
+PP
+-1866 0 0 550 1866 0 0 -550 313 2589 5 MP stroke
+4 w
+DO
+SO
+6 w
+0 sg
+ 313 2589 mt 2179 2589 L
+ 313 2039 mt 2179 2039 L
+ 313 2589 mt  313 2039 L
+2179 2589 mt 2179 2039 L
+ 313 2589 mt 2179 2589 L
+ 313 2589 mt  313 2039 L
+ 591 2589 mt  591 2570 L
+ 591 2039 mt  591 2058 L
+ 441 2735 mt 
+(25.57) s
+1032 2589 mt 1032 2570 L
+1032 2039 mt 1032 2058 L
+ 882 2735 mt 
+(25.58) s
+1473 2589 mt 1473 2570 L
+1473 2039 mt 1473 2058 L
+1323 2735 mt 
+(25.59) s
+1914 2589 mt 1914 2570 L
+1914 2039 mt 1914 2058 L
+1798 2735 mt 
+(25.6) s
+ 313 2589 mt  332 2589 L
+2179 2589 mt 2160 2589 L
+ 142 2633 mt 
+(-5) s
+ 313 2314 mt  332 2314 L
+2179 2314 mt 2160 2314 L
+ 212 2358 mt 
+(0) s
+ 313 2039 mt  332 2039 L
+2179 2039 mt 2160 2039 L
+ 212 2083 mt 
+(5) s
+ 313 1985 mt 
+(x 10) s
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 80 FMSR
+
+ 539 1911 mt 
+(-11) s
+ 313 2589 mt 2179 2589 L
+ 313 2039 mt 2179 2039 L
+ 313 2589 mt  313 2039 L
+2179 2589 mt 2179 2039 L
+gs 313 2039 1867 551 rc
+c8
+8 0 17 0 18 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 1 18 0 18 0 17 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 0 17 0 18 0 17 0 
+18 0 18 0 17 0 18 1 18 0 17 0 18 0 17 0 
+18 0 18 0 17 1 18 0 18 0 17 0 18 1 18 0 
+17 0 18 1 17 0 18 0 18 1 17 0 18 1 18 1 
+17 0 18 1 17 1 18 1 18 1 17 1 18 0 18 1 
+17 0 18 0 17 -1 18 -2 18 -2 17 -3 18 -2 18 -2 
+17 -1 18 0 18 0 17 0 18 0 17 0 18 -1 18 0 
+17 0 18 0 18 0 17 0 18 0 17 0 18 0 18 0 
+17 0 18 0 18 0 17 0 18 0 17 0 18 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 -1 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+18 0 17 0 18 0 17 0 17 0 18 0 17 0 18 0 
+18 0 17 0 5 0 -100 2307 156 MP stroke
+
+gr 
+c8
+0 sg
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  87 2486 mt  -90 rotate
+(I) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 96 FMSR
+
+ 147 2453 mt  -90 rotate
+(K2) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  87 2336 mt  -90 rotate
+( \(A\)) s
+90 rotate
+1 sg
+0 550 1866 0 0 -550 313 3316 4 MP
+PP
+-1866 0 0 550 1866 0 0 -550 313 3316 5 MP stroke
+4 w
+DO
+SO
+6 w
+0 sg
+ 313 3316 mt 2179 3316 L
+ 313 2766 mt 2179 2766 L
+ 313 3316 mt  313 2766 L
+2179 3316 mt 2179 2766 L
+ 313 3316 mt 2179 3316 L
+ 313 3316 mt  313 2766 L
+ 591 3316 mt  591 3297 L
+ 591 2766 mt  591 2785 L
+ 441 3462 mt 
+(25.57) s
+1032 3316 mt 1032 3297 L
+1032 2766 mt 1032 2785 L
+ 882 3462 mt 
+(25.58) s
+1473 3316 mt 1473 3297 L
+1473 2766 mt 1473 2785 L
+1323 3462 mt 
+(25.59) s
+1914 3316 mt 1914 3297 L
+1914 2766 mt 1914 2785 L
+1798 3462 mt 
+(25.6) s
+ 313 3316 mt  332 3316 L
+2179 3316 mt 2160 3316 L
+ 212 3360 mt 
+(0) s
+ 313 3041 mt  332 3041 L
+2179 3041 mt 2160 3041 L
+ 112 3085 mt 
+(0.5) s
+ 313 2766 mt  332 2766 L
+2179 2766 mt 2160 2766 L
+ 212 2810 mt 
+(1) s
+ 313 2712 mt 
+(x 10) s
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 80 FMSR
+
+ 539 2638 mt 
+(-11) s
+ 313 3316 mt 2179 3316 L
+ 313 2766 mt 2179 2766 L
+ 313 3316 mt  313 2766 L
+2179 3316 mt 2179 2766 L
+gs 313 2766 1867 551 rc
+c8
+8 0 17 0 18 0 18 0 17 0 18 0 18 1 17 0 
+18 0 18 0 17 0 18 0 17 0 18 0 18 1 17 0 
+18 0 18 0 17 0 18 0 17 1 18 0 18 0 17 0 
+18 1 18 0 17 0 18 0 17 1 18 0 18 0 17 0 
+18 1 18 0 17 0 18 1 18 0 17 0 18 1 17 0 
+18 0 18 1 17 0 18 1 18 0 17 1 18 0 17 1 
+18 1 18 0 17 1 18 1 18 1 17 1 18 1 17 1 
+18 1 18 1 17 2 18 1 18 2 17 2 18 3 18 2 
+17 3 18 3 17 3 18 4 18 4 17 5 18 5 18 5 
+17 6 18 7 17 7 18 8 18 8 17 7 18 7 18 5 
+17 3 18 -1 17 -6 18 -12 18 -20 17 -23 18 -16 18 -10 
+17 -6 18 -2 18 -2 17 -1 18 -1 17 0 18 -1 18 0 
+17 -1 18 0 18 -1 17 0 18 -1 17 0 18 0 18 -1 
+17 0 18 0 18 -1 17 0 18 0 17 0 18 -1 18 0 
+17 0 18 0 18 -1 17 0 18 0 18 0 17 -1 18 0 
+17 0 18 0 18 0 17 -1 18 0 18 0 17 0 18 0 
+17 -1 18 0 18 0 17 0 18 0 18 0 17 -1 18 0 
+17 0 18 0 18 0 17 0 18 -1 18 0 17 0 18 0 
+18 0 17 0 18 0 17 -1 17 0 18 0 17 0 18 0 
+18 0 17 -1 5 0 -100 3272 156 MP stroke
+
+gr 
+c8
+0 sg
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  57 3186 mt  -90 rotate
+(I) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 96 FMSR
+
+ 117 3153 mt  -90 rotate
+(A) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  57 3089 mt  -90 rotate
+( \(A\)) s
+90 rotate
+1 sg
+0 549 1866 0 0 -549 313 4042 4 MP
+PP
+-1866 0 0 549 1866 0 0 -549 313 4042 5 MP stroke
+4 w
+DO
+SO
+6 w
+0 sg
+ 313 4042 mt 2179 4042 L
+ 313 3493 mt 2179 3493 L
+ 313 4042 mt  313 3493 L
+2179 4042 mt 2179 3493 L
+ 313 4042 mt 2179 4042 L
+ 313 4042 mt  313 3493 L
+ 591 4042 mt  591 4023 L
+ 591 3493 mt  591 3512 L
+ 441 4188 mt 
+(25.57) s
+1032 4042 mt 1032 4023 L
+1032 3493 mt 1032 3512 L
+ 882 4188 mt 
+(25.58) s
+1473 4042 mt 1473 4023 L
+1473 3493 mt 1473 3512 L
+1323 4188 mt 
+(25.59) s
+1914 4042 mt 1914 4023 L
+1914 3493 mt 1914 3512 L
+1798 4188 mt 
+(25.6) s
+ 313 4042 mt  332 4042 L
+2179 4042 mt 2160 4042 L
+ 142 4086 mt 
+(-4) s
+ 313 3768 mt  332 3768 L
+2179 3768 mt 2160 3768 L
+ 142 3812 mt 
+(-2) s
+ 313 3493 mt  332 3493 L
+2179 3493 mt 2160 3493 L
+ 212 3537 mt 
+(0) s
+ 313 3439 mt 
+(x 10) s
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 80 FMSR
+
+ 539 3365 mt 
+(-10) s
+ 313 4042 mt 2179 4042 L
+ 313 3493 mt 2179 3493 L
+ 313 4042 mt  313 3493 L
+2179 4042 mt 2179 3493 L
+gs 313 3493 1867 550 rc
+c8
+8 0 17 0 18 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 0 17 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 0 17 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 0 17 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 -1 17 0 18 0 18 0 
+17 0 18 0 17 -1 18 0 18 -1 17 0 18 -1 18 -1 
+17 0 18 -1 17 -1 18 -3 18 -4 17 -8 18 -14 18 -20 
+17 -28 18 -39 17 -58 18 -83 18 -72 17 83 18 150 18 63 
+17 19 18 5 18 2 17 2 18 1 17 1 18 1 18 0 
+17 1 18 0 18 1 17 0 18 0 17 1 18 0 18 0 
+17 1 18 0 18 0 17 0 18 0 17 0 18 1 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 1 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 1 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+18 0 17 0 18 0 17 0 17 0 18 0 17 0 18 0 
+18 0 17 0 5 0 -100 3495 156 MP stroke
+
+gr 
+c8
+0 sg
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  87 3942 mt  -90 rotate
+(I) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 96 FMSR
+
+ 147 3909 mt  -90 rotate
+(Na) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  87 3787 mt  -90 rotate
+( \(A\)) s
+90 rotate
+1 sg
+0 549 1866 0 0 -549 313 4769 4 MP
+PP
+-1866 0 0 549 1866 0 0 -549 313 4769 5 MP stroke
+4 w
+DO
+SO
+6 w
+0 sg
+ 313 4769 mt 2179 4769 L
+ 313 4220 mt 2179 4220 L
+ 313 4769 mt  313 4220 L
+2179 4769 mt 2179 4220 L
+ 313 4769 mt 2179 4769 L
+ 313 4769 mt  313 4220 L
+ 591 4769 mt  591 4750 L
+ 591 4220 mt  591 4239 L
+ 441 4915 mt 
+(25.57) s
+1032 4769 mt 1032 4750 L
+1032 4220 mt 1032 4239 L
+ 882 4915 mt 
+(25.58) s
+1473 4769 mt 1473 4750 L
+1473 4220 mt 1473 4239 L
+1323 4915 mt 
+(25.59) s
+1914 4769 mt 1914 4750 L
+1914 4220 mt 1914 4239 L
+1798 4915 mt 
+(25.6) s
+ 313 4769 mt  332 4769 L
+2179 4769 mt 2160 4769 L
+ 142 4813 mt 
+(-4) s
+ 313 4495 mt  332 4495 L
+2179 4495 mt 2160 4495 L
+ 142 4539 mt 
+(-2) s
+ 313 4220 mt  332 4220 L
+2179 4220 mt 2160 4220 L
+ 212 4264 mt 
+(0) s
+ 313 4166 mt 
+(x 10) s
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 80 FMSR
+
+ 539 4092 mt 
+(-12) s
+ 313 4769 mt 2179 4769 L
+ 313 4220 mt 2179 4220 L
+ 313 4769 mt  313 4220 L
+2179 4769 mt 2179 4220 L
+gs 313 4220 1867 550 rc
+c8
+8 -1 17 0 18 -1 18 -1 17 0 18 -1 18 -1 17 0 
+18 -1 18 -1 17 -1 18 -1 17 -1 18 0 18 -1 17 -1 
+18 -1 18 -1 17 -1 18 -2 17 -1 18 -1 18 -1 17 -1 
+18 -1 18 -2 17 -1 18 -1 17 -2 18 -1 18 -1 17 -2 
+18 -1 18 -2 17 -1 18 -2 18 -2 17 -1 18 -2 17 -2 
+18 -1 18 -2 17 -2 18 -2 18 -2 17 -2 18 -2 17 -2 
+18 -2 18 -2 17 -2 18 -2 18 -2 17 -3 18 -2 17 -2 
+18 -2 18 -3 17 -2 18 -2 18 -2 17 -2 18 -1 18 -2 
+17 -1 18 -1 17 0 18 0 18 1 17 2 18 3 18 3 
+17 5 18 6 17 7 18 9 18 10 17 11 18 11 18 12 
+17 10 18 9 17 4 18 0 18 -7 17 -13 18 -9 18 -6 
+17 -3 18 -1 18 1 17 0 18 1 17 0 18 1 18 0 
+17 1 18 0 18 1 17 1 18 0 17 1 18 0 18 1 
+17 0 18 1 18 0 17 1 18 0 17 1 18 0 18 0 
+17 1 18 0 18 1 17 0 18 1 18 0 17 1 18 0 
+17 0 18 1 18 0 17 1 18 0 18 0 17 1 18 0 
+17 0 18 1 18 0 17 1 18 0 18 0 17 1 18 0 
+17 0 18 1 18 0 17 0 18 1 18 0 17 0 18 1 
+18 0 17 0 18 1 17 0 17 0 18 1 17 0 18 0 
+18 0 17 1 5 0 -100 4340 156 MP stroke
+
+gr 
+c8
+0 sg
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  87 4640 mt  -90 rotate
+(I) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 96 FMSR
+
+ 147 4607 mt  -90 rotate
+(P) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  87 4543 mt  -90 rotate
+( \(A\)) s
+90 rotate
+1 sg
+0 549 1866 0 0 -549 313 5496 4 MP
+PP
+-1866 0 0 549 1866 0 0 -549 313 5496 5 MP stroke
+4 w
+DO
+SO
+6 w
+0 sg
+ 313 5496 mt 2179 5496 L
+ 313 4947 mt 2179 4947 L
+ 313 5496 mt  313 4947 L
+2179 5496 mt 2179 4947 L
+ 313 5496 mt 2179 5496 L
+ 313 5496 mt  313 4947 L
+ 591 5496 mt  591 5477 L
+ 591 4947 mt  591 4966 L
+ 441 5642 mt 
+(25.57) s
+1032 5496 mt 1032 5477 L
+1032 4947 mt 1032 4966 L
+ 882 5642 mt 
+(25.58) s
+1473 5496 mt 1473 5477 L
+1473 4947 mt 1473 4966 L
+1323 5642 mt 
+(25.59) s
+1914 5496 mt 1914 5477 L
+1914 4947 mt 1914 4966 L
+1798 5642 mt 
+(25.6) s
+ 313 5496 mt  332 5496 L
+2179 5496 mt 2160 5496 L
+ 142 5540 mt 
+(-4) s
+ 313 5222 mt  332 5222 L
+2179 5222 mt 2160 5222 L
+ 142 5266 mt 
+(-2) s
+ 313 4947 mt  332 4947 L
+2179 4947 mt 2160 4947 L
+ 212 4991 mt 
+(0) s
+ 313 4893 mt 
+(x 10) s
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 80 FMSR
+
+ 539 4819 mt 
+(-11) s
+ 313 5496 mt 2179 5496 L
+ 313 4947 mt 2179 4947 L
+ 313 5496 mt  313 4947 L
+2179 5496 mt 2179 4947 L
+gs 313 4947 1867 550 rc
+c8
+8 0 17 0 18 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 -1 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 -1 17 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 0 17 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 0 17 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 0 17 0 18 0 18 0 
+17 0 18 0 17 0 18 0 18 0 17 1 18 0 18 0 
+17 0 18 0 17 1 18 0 18 0 17 0 18 1 18 0 
+17 0 18 1 17 0 18 0 18 -1 17 -1 18 0 18 0 
+17 -1 18 0 18 0 17 0 18 0 17 0 18 0 18 0 
+17 0 18 0 18 0 17 0 18 0 17 0 18 0 18 0 
+17 0 18 0 18 1 17 0 18 0 17 0 18 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+18 0 17 0 18 0 17 0 17 0 18 0 17 0 18 0 
+18 0 17 0 5 0 -100 4961 156 MP stroke
+
+gr 
+c8
+0 sg
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  87 5428 mt  -90 rotate
+(I) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 96 FMSR
+
+ 147 5395 mt  -90 rotate
+(CaS) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  87 5209 mt  -90 rotate
+( \(A\)) s
+90 rotate
+1 sg
+0 549 1866 0 0 -549 313 6223 4 MP
+PP
+-1866 0 0 549 1866 0 0 -549 313 6223 5 MP stroke
+4 w
+DO
+SO
+6 w
+0 sg
+ 313 6223 mt 2179 6223 L
+ 313 5674 mt 2179 5674 L
+ 313 6223 mt  313 5674 L
+2179 6223 mt 2179 5674 L
+ 313 6223 mt 2179 6223 L
+ 313 6223 mt  313 5674 L
+ 591 6223 mt  591 6204 L
+ 591 5674 mt  591 5693 L
+ 441 6369 mt 
+(25.57) s
+1032 6223 mt 1032 6204 L
+1032 5674 mt 1032 5693 L
+ 882 6369 mt 
+(25.58) s
+1473 6223 mt 1473 6204 L
+1473 5674 mt 1473 5693 L
+1323 6369 mt 
+(25.59) s
+1914 6223 mt 1914 6204 L
+1914 5674 mt 1914 5693 L
+1798 6369 mt 
+(25.6) s
+ 313 6223 mt  332 6223 L
+2179 6223 mt 2160 6223 L
+ 142 6267 mt 
+(-2) s
+ 313 5949 mt  332 5949 L
+2179 5949 mt 2160 5949 L
+ 142 5993 mt 
+(-1) s
+ 313 5674 mt  332 5674 L
+2179 5674 mt 2160 5674 L
+ 212 5718 mt 
+(0) s
+ 313 5620 mt 
+(x 10) s
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 80 FMSR
+
+ 539 5546 mt 
+(-11) s
+ 313 6223 mt 2179 6223 L
+ 313 5674 mt 2179 5674 L
+ 313 6223 mt  313 5674 L
+2179 6223 mt 2179 5674 L
+gs 313 5674 1867 550 rc
+c8
+8 0 17 0 18 0 18 0 17 0 18 0 18 0 17 -1 
+18 0 18 0 17 0 18 0 17 0 18 -1 18 0 17 0 
+18 0 18 0 17 0 18 -1 17 0 18 0 18 0 17 0 
+18 -1 18 0 17 0 18 0 17 0 18 -1 18 0 17 0 
+18 0 18 0 17 -1 18 0 18 0 17 0 18 0 17 -1 
+18 0 18 0 17 0 18 0 18 0 17 -1 18 0 17 0 
+18 0 18 0 17 0 18 0 18 -1 17 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 0 17 0 18 0 18 0 
+17 0 18 0 17 0 18 0 18 0 17 0 18 0 18 1 
+17 0 18 0 17 1 18 0 18 1 17 0 18 1 18 1 
+17 0 18 1 17 0 18 -1 18 -1 17 -2 18 -1 18 -1 
+17 -1 18 0 18 0 17 0 18 -1 17 0 18 0 18 0 
+17 0 18 0 18 0 17 0 18 0 17 0 18 0 18 0 
+17 0 18 0 18 0 17 0 18 0 17 0 18 0 18 0 
+17 1 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 1 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 1 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+18 1 17 0 18 0 17 0 17 0 18 0 17 0 18 0 
+18 1 17 0 5 0 -100 5707 156 MP stroke
+
+gr 
+c8
+0 sg
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  87 6152 mt  -90 rotate
+(I) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 96 FMSR
+
+ 147 6119 mt  -90 rotate
+(CaF) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  87 5938 mt  -90 rotate
+( \(A\)) s
+90 rotate
+1 sg
+0 549 1866 0 0 -549 313 6950 4 MP
+PP
+-1866 0 0 549 1866 0 0 -549 313 6950 5 MP stroke
+4 w
+DO
+SO
+6 w
+0 sg
+ 313 6950 mt 2179 6950 L
+ 313 6401 mt 2179 6401 L
+ 313 6950 mt  313 6401 L
+2179 6950 mt 2179 6401 L
+ 313 6950 mt 2179 6950 L
+ 313 6950 mt  313 6401 L
+ 591 6950 mt  591 6931 L
+ 591 6401 mt  591 6420 L
+ 441 7096 mt 
+(25.57) s
+1032 6950 mt 1032 6931 L
+1032 6401 mt 1032 6420 L
+ 882 7096 mt 
+(25.58) s
+1473 6950 mt 1473 6931 L
+1473 6401 mt 1473 6420 L
+1323 7096 mt 
+(25.59) s
+1914 6950 mt 1914 6931 L
+1914 6401 mt 1914 6420 L
+1798 7096 mt 
+(25.6) s
+ 313 6950 mt  332 6950 L
+2179 6950 mt 2160 6950 L
+ 142 6994 mt 
+(-2) s
+ 313 6676 mt  332 6676 L
+2179 6676 mt 2160 6676 L
+ 212 6720 mt 
+(0) s
+ 313 6401 mt  332 6401 L
+2179 6401 mt 2160 6401 L
+ 212 6445 mt 
+(2) s
+ 313 6347 mt 
+(x 10) s
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 80 FMSR
+
+ 539 6273 mt 
+(-12) s
+ 313 6950 mt 2179 6950 L
+ 313 6401 mt 2179 6401 L
+ 313 6950 mt  313 6401 L
+2179 6950 mt 2179 6401 L
+gs 313 6401 1867 550 rc
+c8
+8 0 17 0 18 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 17 0 18 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 0 17 0 18 0 17 0 
+18 0 18 0 17 0 18 0 18 0 17 0 18 1 17 0 
+18 0 18 0 17 0 18 0 18 0 17 0 18 1 17 0 
+18 0 18 0 17 1 18 0 18 0 17 1 18 0 18 1 
+17 0 18 1 17 1 18 0 18 1 17 1 18 1 18 2 
+17 1 18 2 17 2 18 2 18 3 17 2 18 3 18 3 
+17 3 18 2 17 1 18 -2 18 -5 17 -6 18 -6 18 -4 
+17 -2 18 -1 18 -1 17 0 18 0 17 0 18 -1 18 0 
+17 0 18 0 18 0 17 0 18 -1 17 0 18 0 18 0 
+17 0 18 0 18 0 17 0 18 0 17 -1 18 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 -1 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 0 17 0 18 0 
+17 0 18 0 18 0 17 0 18 0 18 -1 17 0 18 0 
+18 0 17 0 18 0 17 0 17 0 18 0 17 0 18 0 
+18 0 17 0 5 0 -100 6694 156 MP stroke
+
+gr 
+c8
+0 sg
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  87 6816 mt  -90 rotate
+(I) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 96 FMSR
+
+ 147 6783 mt  -90 rotate
+(h) s
+90 rotate
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+  87 6730 mt  -90 rotate
+( \(A\)) s
+90 rotate
+1027 7239 mt 
+(Time \(s\)) s
+
+end
+
+eplot
+%%EndObject
+
+epage
+end
+
+showpage
+
+%%Trailer
+%%BoundingBox:   205   115   390   693
+%%Pages: 001
+%%EOF

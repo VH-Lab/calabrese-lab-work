@@ -1,0 +1,123 @@
+#  Defines seven types of compartments useful for modeling HN cells in the
+#  leech.  There are four main types (soma, neurite, dendrite, and axon) , and
+#  three are interpolations between two of the four main types (neurax1,
+#  neurax2, neurax3).
+#
+#  Since the conductances are the most commonly edited features of the
+#  compartment types, we put them first.  All units are SI.
+
+HN_soma_K1_G             float         50
+HN_soma_K2_G             float         40
+HN_soma_KA_G             float         40
+
+HN_dendrite_K1_G           1           50
+HN_dendrite_K2_G         float         40
+HN_dendrite_KA_G         float         40
+HN_dendrite_CaF_G        float          4
+HN_dendrite_CaS_G        float          1.6
+
+HN_neurite_K1_G          float         50
+HN_neurite_K2_G          float         40
+HN_neurite_KA_G          float         40
+HN_neurite_Na_G          float        100
+HN_neurite_CaF_G         float          4
+HN_neurite_CaS_G         float          1.6
+HN_neurite_P_G           float          0.3
+HN_neurite_h_G           float          3
+
+HN_axon_K1_G             float         50
+HN_axon_K2_G             float         40
+HN_axon_KA_G             float         40
+HN_axon_Na_G             float        100
+
+HN_neurax1_K1_G          float         50
+HN_neurax1_K2_G          float         40
+HN_neurax1_KA_G          float         40
+HN_neurax1_Na_G          float        100
+HN_neurax1_CaF_G         float          4
+HN_neurax1_CaS_G         float          1.6
+HN_neurax1_P_G           float          0.3
+HN_neurax1_h_G           float          3
+
+HN_neurax2_K1_G          float         50
+HN_neurax2_K2_G          float         40
+HN_neurax2_KA_G          float         40
+HN_neurax2_Na_G          float        100
+HN_neurax2_CaF_G         float          4
+HN_neurax2_CaS_G         float          1.6
+HN_neurax2_P_G           float          0.3
+HN_neurax2_h_G           float          3
+
+HN_neurax3_K1_G          float         50
+HN_neurax3_K2_G          float         40
+HN_neurax3_KA_G          float         40
+HN_neurax3_Na_G          float        100
+HN_neurax3_CaF_G         float          4
+HN_neurax3_CaS_G         float          1.6
+HN_neurax3_P_G           float          0.3
+HN_neurax3_h_G           float          3
+
+# membrane parameters which are not directly parameters in the compartments
+# but which one can use to specify a common set of parameters in all
+# compartment types in one place.  Note that these are usually modified by
+# the routine readcell, which includes provisions for setting RM, CM, and RA.
+
+HN_RA                    float          1.0
+HN_RM                    float          1.0
+HN_CM                    float          0.01
+
+# compartment prototypes parameters, names of channels to include and
+# membrane properties
+
+HN_soma_comptname          2            HN_soma
+HN_soma_RA                 1            HN_RA
+HN_soma_RM                 1            HN_RM
+HN_soma_CM                 1            HN_CM
+HN_soma_K1                 2            K1_ron
+HN_soma_K2                 2            K2_ron
+HN_soma_KA                 2            A_ron
+
+HN_dendrite_comptname      2            HN_dendrite
+HN_dendrite_RA             1            HN_RA
+HN_dendrite_RM             1            HN_RM
+HN_dendrite_CM             1            HN_CM
+HN_dendrite_K1             2            K1_ron
+HN_dendrite_K2             2            K2_ron
+HN_dendrite_KA             2            A_ron
+HN_dendrite_CaF            2            CaF_ron
+HN_dendrite_CaS            2            CaS_ron
+
+HN_neurite_comptname       2            HN_neurite
+HN_neurite_RA              1            HN_RA
+HN_neurite_RM              1            HN_RM
+HN_neurite_CM              1            HN_CM
+HN_neurite_K1              2            K1_ron
+HN_neurite_K2              2            K2_ron
+HN_neurite_KA              2            A_ron
+HN_neurite_CaF             2            CaF_ron
+HN_neurite_CaS             2            CaS_ron
+HN_neurite_Na              2            Na_ron
+HN_neurite_P               2            P_ron
+HN_neurite_h               2            h_ron
+
+HN_axon_comptname          2            HN_axon
+HN_axon_RA                 1            HN_RA
+HN_axon_RM                 1            HN_RM
+HN_axon_CM                 1            HN_CM
+HN_axon_K1                 2            K1_ron
+HN_axon_K2                 2            K2_ron
+HN_axon_KA                 2            A_ron
+HN_axon_Na                 2            Na_ron
+
+HN_neurite_comptname       2            HN_neurite
+HN_neurite_RA              1            HN_RA
+HN_neurite_RM              1            HN_RM
+HN_neurite_CM              1            HN_CM
+HN_neurite_K1              2            K1_ron
+HN_neurite_K2              2            K2_ron
+HN_neurite_KA              2            A_ron
+HN_neurite_CaF             2            CaF_ron
+HN_neurite_CaS             2            CaS_ron
+HN_neurite_Na              2            Na_ron
+HN_neurite_P               2            P_ron
+HN_neurite_h               2            h_ron

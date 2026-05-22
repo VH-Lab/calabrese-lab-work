@@ -1,0 +1,187 @@
+02/05/99
+
+fullAX2 - Running as in fullAX, but with CaF = 8.0 and CaS = 3.2.
+
+01/??>28/99
+
+fullAX1 - Running as in fullAX, but with CaF = 5.0 and CaS = 3.2.  Actually, had
+          the opposite affect...lots of "calcium wells".
+
+fullAX  - Running a ten current step experiment to see if it fits experimental
+          data.  Unfortunately, after each injection the system seemed to get
+          stuck in a "calcium well", so I'm trying a calcium decrease.
+
+01/28/99
+
+fullAW8 - Running as in fullAW6, with taus of Y gate symmetrical at 0.01, and
+          width widened to 250.  Also, Minf was moved to -0.023 from -0.025.
+
+01/26/99 - 01/27/99
+
+fullAW7 - Running as in fullAW6, with dt = 1e-5.
+
+fullAW6 - Running as in fullAW4, with Y gate of Na_Ron shifted down.
+
+fullAW5 - Running as in fullAW3 but with sodium channel like squid, but shifted
+          so that tau_max in the new Na_ron Y gate is about equal to that of the
+          old.  Found that I could not get the squid version to spike at all,
+          so I'm starting by modifying the Na_ron channel.  Changed slope in
+          Tau and Minf to 250.
+
+01/25/99
+
+Found out that Tau_Na_X was misnamed - Tau_Na_Y was used, however it was
+actually governing the activation gate.
+
+fullAW4 - Running as in fullAW3 with sodium activation 10 times faster.
+          Still way too wide.
+
+fullAW3 - Running as in fullAW2 with sodium activation 10 times faster.
+          Way too wide.
+
+01/22/99
+
+fullAW2 - Running as in fullAW, but with {K1,K2,A} = {80,50,50} and with
+          P = 0.6.  The spike is still too wide.
+
+fullAW1 - Running as in fullAW, but with {K1,K2,A} = {90,50,50}.  Spike is too
+          wide, and the charge up for the next spike still looks funny.
+
+fullAW  - Running as in fullAV, but with {K1,K2,A}={80,50,50} instead of
+          {80,60,60}.  Improved the situation a little bit, but also slowed
+          the conclusion of the spike a little bit.  Will try again with 
+          {K1,K2,A} = {90,50,50}.
+
+01/21/99
+
+fullAV  - Running as in fullAT3, but with CM up to 0.035.  Tau is still only
+          39ms.  Maybe tau is now dominated by currents instead of by 
+          the passive properties of the cell?
+
+fullAU2 - Running as in fullAU1, but with ELEAK = ELEAK_soma= -0.040 and
+          RM = 1.6.  Again, not much improvement in shifting spikes higher.
+
+fullAU1 - Running as in fullAU, but with ELEAK = -0.0450 and ELEAK_soma = -0.04.
+          Not much improvement in shifting spikes higher.
+
+fullAU  - Running as in fullAT3, but with ELEAK = -0.0475 and
+          ELEAK_soma = -0.0425.
+          Not much improvement in shifting spikes higher.  Since CM is new
+          (0.030), I checked the tau. It is up to 39ms.  Need to increase CM
+          even more.
+
+01/20/99 
+
+fullAT3 - Running as in fullAT2, but with CM up to 0.030 instead of 0.028.
+          Still trying to increase tau to be 45-50ms.  Screwed it up by gzipping
+          a file I wasn't done writing to, so can't get measurement.  The fit is          okay to the spike timing, but it still undershoots (AT panel 3).  It
+          looks like we may be seeing some current differences related to the
+          shift in voltage.  I'm going to try shifting the E_leak way up to see
+          if I can capture the full shape of the spike.
+
+fullAT2 - Running as in fullAT1, but with P current dropped to 0.8.
+
+fullAT1 - Running as in fullAT, but with P current dropped to 1.0.  Looks
+          similar to AT, but still slightly too much P current.  The shape is
+          beginning to distort a bit, but will run again with even less P (0.8).
+
+01/19/99
+
+fullAT  - Running as in fullAQ1, but with P neurite current at 1.3 instead of
+          1.5.  Also, CM is 0.028 for new tau measurements.  Did a compare of
+          the spikes in AT to real data, and found a decent spike match (AT
+          panel 1), but that there still appeared to be too much P current.
+          Worried that less P current might distort spike shape further, but
+          will try it.  Tau is 38ms.
+
+fullAS1 - Running as in fullAS, but changing CM to be 0.028 instead of 0.025.
+          Trying to increase the time constant up from 30ms to be in the range
+          of 40ms or 50ms.  Stopped early since fullAS looked so bad.
+
+fullAS  - Running with reduced Calcium current from AQ, the same {K1,K2,A}, and
+          no P in the dendrites.  Doubling the P in the neurite, however.  
+          
+
+fullAR1 - Running with reduced Calcium current from AQ1, and reduced {K1,K2,A}.
+          Spiking was still too fast.
+
+fullAR  - Running with reduced Calcium current from AQ1.  Still spiking too
+          fast.  Time constant measured:  about 30ms, +/- 1.
+
+01/18/99
+
+fullAQ1 - Running the below with zero P current in the dendrites.  I expect to
+          see the problematic downshoot in the action potentials.  May need to
+          gradually drop P,{K1,K2,A} along the length of the dendrites.  *In
+          reality, the downshoot is not so bad.  Will re-run again.*01/19/99
+
+01/15/99
+
+fullAQ  - Realized that I was not multiplying the currents in the dendrite by
+          appropriate scale factor {andrew_mult}.  I am re-running the model
+          as in fullAO except this time with the proper scaling.  Looks better
+          but the spike rate is too high and the rebound from the trough of the
+          spike is too fast.  I suspect there is too much P current.  Will try
+          removing P current from dendrites again (this time with proper
+          Calcium multipliers) to see how it looks.  Noticed that I could 
+          decrease the data clock by a factor of four and the data would still
+          look nice.
+
+01/14/99
+
+fullAP2 - Changed P current in dendrites to be same as neurite.  Still
+          pronounced downshoot.  The fact that we don't see a downshoot in 
+          fullY is not due to a sampling difference.
+
+fullAP1 - Decreased {K1,K2,A} currents in dendrite.  Looks okay at a glance.
+
+01/13/99
+
+fullAO - Using model as in fullAN, except with Ih put back in.  Spikes have a
+         pronounced negative bounce which is unlike the real data.  Since this
+         model is similar to fullY except that the dendrites are active and 
+         the dendrites have less calcium than the neurite, we are left with a 
+         couple of possibilities:  the dendrites need some P current or the 
+         dendrites need less {K1,K2,A}.
+
+fullAN - Ih removed from cell.Rin of 1.0565:1.1537Mo,E_leak of -0.0489:-0.0514V
+
+fullAM - vclamp.g finished.  Got Rin of 115.40Mo, E_leak of -0.0489
+
+10/27/98
+
+fullQ - Added -0.010 shift back in, changed EK* to -0.060.
+
+fullP - Removed -0.010 still, but added in full P.  What was I thinking?
+
+fullO - Tried halfing potassium currents in the soma to see if baseline would
+        go up.
+        Parmeters: P = 3.5, K_all Soma = 1/2 K_all Soma
+        Results:  Just fatter spikes, simulation stopped early.
+
+fullN - Removed -0.010 shift in K currents.
+        Parameters:  P = 3.5, K1,K2,A shift = 0.
+        Results:     Spike baselines look good, but APs are still too broad.
+                     Also, baseline still too low.
+
+fullM - Trying a separate stab, starting from K, to fit shape.
+        Parameters:  Keeping old model (full12, multiplier = 0.12), and making
+                     Na = 800.
+        Results:     Same as full12, but with huge spike height.  Symmetric
+                     baseline relatively preserved.
+
+fullL - Lowering A current to try to get rid of inflection.
+        Parameters:  P=3.5 as before, now A = 70 instead of 80
+        Results:  No difference, really.
+
+fullK - Taking out some of the P current to reduce spike rate.
+        Parameters:  P=3.5 instead of 7
+        Results:  Spike rate is now 6.5 or so.  There is now a large inflection
+                  in the baseline.
+
+fullJ - Using Andrew's model as-is, multiplied by 0.5.  The problem is that
+        the spike rate is too high, and that the baseline goes too low.
+
+        Parameters:  Andrew's model as-is, multiplied by 0.5.
+        Results:  Spike rate is 16, too high (needs to be 8).  Baseline is too
+                  low.  Also, no big calcium build up.  Spike height good.

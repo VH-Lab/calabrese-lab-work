@@ -1,0 +1,56 @@
+# Makes leech HN channels:  they are a fast sodium channel (HN_Na), three
+# potassium channels (HN_{K1,K2,KA}), a persistant sodium channel, a slow
+# calcium channel, a fast calcium channel, and an inward sodium current
+# activated by hyperpolarization.  The curves for all of the channels except the
+# fast sodium channel are from patch clamp experiments.  The sodium channel
+# has been configured to produce HN cell behavior in a network model with
+# single-compartment cells.
+
+# names of the channels that are created:
+
+HN_Na                str             Na_ron
+HN_K1                str             K1_ron
+HN_K2                str             K2_ron
+HN_K3                str             K3_ron
+HN_KA                str             A_ron
+HN_P                 str             P_ron
+HN_CaS               str             CaS_ron
+HN_CaF               str             CaF_ron
+HN_h                 str             h_ron
+
+# parameters of the channels:  all units are SI
+
+# fast sodium channel has many parameters since data not directly available.
+
+HN_Na_ENa           float            0.045
+HN_Na_nashft_X      float           -0.005 
+HN_Na_nashft_Y      float           -0.005
+HN_Na_Minf_A_X      float            0
+HN_Na_Minf_B_X      float            1
+HN_Na_Minf_C_X      float         -150
+HN_Na_Minf_E_X      float           -0.024
+HN_Na_Tau_X         float            0.0001
+
+# remaining channels are data derived, so only reversal potential and shifting
+# parameters are available.
+
+HN_K1_EK1           float           -0.060
+HN_K1_shft_X_A      float           -0.010
+HN_K1_shft_X_B      float           -0.010
+
+HN_K2_EK2            ref            HN_K1_EK1
+HN_K2_shft_X_AB     float           -0.010
+
+HN_KA_EKA            ref            HN_K1_EK1
+HN_KA_shft_X_AB     float           -0.010
+
+HN_CaF_ECaF         float            0.135
+HN_CaF_shft_X_B_Y_AB float            0
+
+HN_CaS_ECaS         float            0.135
+HN_CaS_shft_X_AB    float            0
+HN_CaS_shft_Y_AB    float            0
+
+HN_h_Eh             float           -0.021
+
+HN_P_EP              ref            HN_Na_ENa

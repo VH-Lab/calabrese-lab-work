@@ -1,0 +1,7 @@
+BLOCK leechchan
+        type:  prototype
+	pars:  leechchan.var
+	incl:  protoleech.g
+        func:  HNaddchannels
+	reqs:  
+        note:  needs leechchan.g and fillleechtable.g in path, too.

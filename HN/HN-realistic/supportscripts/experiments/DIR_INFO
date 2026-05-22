@@ -1,0 +1,12 @@
+BLOCK voltage_clamp_prep
+        type:  experiment
+	pars:  voltage_clamp_prep.var
+	incl:  voltage_clamp_prep.g
+        func:  voltage_clamp_prep
+	reqs:  voltage_clamp_funcs
+BLOCK tenstepinject
+	type:  experiment
+	pars:  tenstepinject.var
+	incl:  tenstepinject.g
+	func:  tenstepinject
+	reqs:  

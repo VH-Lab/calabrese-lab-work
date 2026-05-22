@@ -1,0 +1,60 @@
+
+1).  Type "genesis Neurokit" to run the script.
+2).  Click on the "file" button in the group of buttons that pops up.
+3).  The filename is already entered for you, so click on "Load from File".
+
+To run the cell:
+
+1).  Click on "run cell" on the horizontal list of buttons at the top of the
+     screen.  You might resize the windows that pop up so that they are 
+     convenient. 
+2).  Insert a recording electrode into the soma by clicking on the "Record"
+     button under "ELECTROPHYSIOLOGY"; then click on the cell.
+3).  (Optional.)  If you want to insert a stimulating electrode, click on
+     "Iclamp" under "ELECTROPHYSIOLOGY" and then click on the cell.  You can
+     change the amount of current that is injected in the text field under
+     ELECTROPHYSIOLOGY (say, to 0.1 nanoAmps).  Note that you have to click the
+     box labeled "inject (nanoAmps) for any changes to take effect.
+4).  Click "reset" to reset the simulation, and then click run.  You can see
+     what is happening inside the cell.
+
+To edit the cell:
+
+1).  Click on "edit cell" on the horizontal list of buttons at the top of the
+     screen.  Again, you might resize the windows that pop up so that they are
+     convenient.
+
+You are presented with four windows.  One (upper left) has a set of building
+blocks you can use to modify your model.  Another (upper right) is for editing
+pieces of your cell (note that in this simulation there is only one piece).
+Another (lower left) shows your cell, and allows you to click on pieces of it to
+edit in the upper right window.  The final window (lower right) allows you to
+edit some of the numerical properties of the piece of the cell you currently
+have selected.  Let's go through an example. 
+ 
+2).  In the lower left window, click on the picture of the cell.  It now shows
+up in the upper right window--it shows up as /cell/soma.  Note that the
+numerical properties (e.g., cell length) of that piece of the cell show up in
+the lower right window.  
+
+3).  You can add ion channels to the compartment.  Let's start by adding the
+original Hodgkin-Huxley sodium and potassium channels which are in our set of
+building blocks and see what happens.  We'll do this in two steps.  First, we'll
+move the building blocks into our cell, and second we'll adjust the magnitude
+of their conductance.  To add the building blocks into our cell, click on the
+"K1_ron[0]" box in the upper left box.  Now go to the upper right window and
+click the big button at the bottom of the window which says "Select".  It now
+changes to "Cut-n-Paste".  Now click inside the upper right window, and your
+building block is added.  Go back to the window of building blocks (upper left),
+and click on the box that says "Na_ron[0]".  Click inside the upper right window
+to add it to our cell.  To change the conductances, click "Cut-n-paste" at the
+bottom of the upper right window to change it back to "Select".  Click "edit
+cell" on the big horizontal list at the top of the screen.  Click on the 
+"K1_ron" box.  Note that in the numerical window (lower right), you can now
+edit the "Conductance" of the "K1_ron" channel.  Set this value to 80 S/m^2.
+Note that you must click the "Conductance" button for the change to take effect.
+Now click on the "Na_ron" channel in the upper right.  Set the conductance
+value of this channel to 200.
+
+Go back and run the changes with different current injections.  (Be sure to 
+press "reset" before running the simulation).

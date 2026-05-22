@@ -1,0 +1,529 @@
+%!PS-Adobe-3.0 
+%%Creator: MATLAB, The Mathworks, Inc.
+%%Title: /home/vanhoosr/HN/HN-realistic/data/andrew2.ps
+%%CreationDate: 09/28/98  21:44:20
+%%DocumentNeededFonts: Helvetica
+%%DocumentProcessColors: Cyan Magenta Yellow Black
+%%LanguageLevel: 2
+%%Pages: (atend)
+%%BoundingBox: (atend)
+%%EndComments
+
+%%BeginProlog
+
+% MathWorks dictionary
+/MathWorks 160 dict begin
+
+% definition operators
+/bdef {bind def} bind def
+/ldef {load def} bind def
+/xdef {exch def} bdef
+/xstore {exch store} bdef
+
+% operator abbreviations
+/c  /clip ldef
+/cc /concat ldef
+/cp /closepath ldef
+/gr /grestore ldef
+/gs /gsave ldef
+/mt /moveto ldef
+/np /newpath ldef
+/cm /currentmatrix ldef
+/sm /setmatrix ldef
+/rc {rectclip} bdef
+/rf {rectfill} bdef
+/rm /rmoveto ldef
+/rl /rlineto ldef
+/s /show ldef
+/sc {setcmykcolor} bdef
+/sr /setrgbcolor ldef
+/sg /setgray ldef
+/w /setlinewidth ldef
+/j /setlinejoin ldef
+/cap /setlinecap ldef
+
+% page state control
+/pgsv () def
+/bpage {/pgsv save def} bdef
+/epage {pgsv restore} bdef
+/bplot /gsave ldef
+/eplot {stroke grestore} bdef
+
+% orientation switch
+/portraitMode 	0 def
+/landscapeMode 	1 def
+
+% coordinate system mappings
+/dpi2point 0 def
+
+% font control
+/FontSize 0 def
+/FMS {
+	/FontSize xstore		%save size off stack
+	findfont
+	[FontSize 0 0 FontSize neg 0 0]
+	makefont
+	setfont
+	}bdef
+
+/reencode {
+exch dup where
+{pop load} {pop StandardEncoding} ifelse
+exch
+dup 3 1 roll
+findfont dup length dict begin
+  { 1 index /FID ne {def}{pop pop} ifelse } forall
+  /Encoding exch def
+  currentdict
+end
+definefont pop
+} bdef
+
+/isroman {
+findfont /CharStrings get
+/Agrave known
+} bdef
+
+/FMSR {
+3 1 roll 1 index
+dup isroman
+{reencode} {pop pop} ifelse
+exch FMS
+} bdef
+
+/csm {
+	1 dpi2point div -1 dpi2point div scale
+	neg translate
+	landscapeMode eq {90 rotate} if
+	} bdef
+
+% line types: solid, dotted, dashed, dotdash
+/SO { [] 0 setdash } bdef
+/DO { [.5 dpi2point mul 4 dpi2point mul] 0 setdash } bdef
+/DA { [6 dpi2point mul] 0 setdash } bdef
+/DD { [.5 dpi2point mul 4 dpi2point mul 6 dpi2point mul 4 dpi2point mul] 0 setdash } bdef
+
+% macros for lines and objects
+/L {
+	lineto
+	stroke
+	} bdef
+/MP {
+	3 1 roll moveto
+	1 sub {rlineto} repeat
+	} bdef
+/AP {
+	{rlineto} repeat
+	} bdef
+/PP {
+	closepath eofill
+	} bdef
+/DP {
+	closepath stroke
+	} bdef
+/MR {
+	4 -2 roll moveto
+	dup  0 exch rlineto
+	exch 0 rlineto
+	neg  0 exch rlineto
+	closepath
+	} bdef
+/FR {
+	MR stroke
+	} bdef
+/PR {
+	MR fill
+	} bdef
+/L1i {
+	{ currentfile picstr readhexstring pop } image
+	} bdef
+
+/tMatrix matrix def
+/MakeOval {
+	newpath
+	tMatrix currentmatrix pop
+	translate scale
+	0 0 1 0 360 arc
+	tMatrix setmatrix
+	} bdef
+/FO {
+	MakeOval
+	stroke
+	} bdef
+/PO {
+	MakeOval
+	fill
+	} bdef
+
+/PD {
+	currentlinecap 1 setlinecap 3 1 roll 2 copy moveto lineto stroke setlinecap
+	} bdef
+
+/FA {
+	newpath
+	tMatrix currentmatrix pop
+	translate scale
+	0 0 1 5 -2 roll arc
+	tMatrix setmatrix
+	stroke
+	} bdef
+/PA {
+	newpath
+	tMatrix currentmatrix pop
+	translate 0 0 moveto scale
+	0 0 1 5 -2 roll arc
+	closepath
+	tMatrix setmatrix
+	fill
+	} bdef
+
+/FAn {
+	newpath
+	tMatrix currentmatrix pop
+	translate scale
+	0 0 1 5 -2 roll arcn
+	tMatrix setmatrix
+	stroke
+	} bdef
+/PAn {
+	newpath
+	tMatrix currentmatrix pop
+	translate 0 0 moveto scale
+	0 0 1 5 -2 roll arcn
+	closepath
+	tMatrix setmatrix
+	fill
+	} bdef
+
+/MRR {
+	/vradius xdef
+	/hradius xdef
+	/lry xdef
+	/lrx xdef
+	/uly xdef
+	/ulx xdef
+	newpath
+	tMatrix currentmatrix pop
+	ulx hradius add uly vradius add translate
+	hradius vradius scale
+	0 0 1 180 270 arc 
+	tMatrix setmatrix
+	lrx hradius sub uly vradius add translate
+	hradius vradius scale
+	0 0 1 270 360 arc
+	tMatrix setmatrix
+	lrx hradius sub lry vradius sub translate
+	hradius vradius scale
+	0 0 1 0 90 arc
+	tMatrix setmatrix
+	ulx hradius add lry vradius sub translate
+	hradius vradius scale
+	0 0 1 90 180 arc
+	tMatrix setmatrix
+	closepath
+	} bdef
+/FRR {
+	MRR stroke } bdef
+/PRR {
+	MRR fill } bdef
+
+/MlrRR {
+	/lry xdef
+	/lrx xdef
+	/uly xdef
+	/ulx xdef
+	/rad lry uly sub 2 div def
+	newpath
+	tMatrix currentmatrix pop
+	ulx rad add uly rad add translate
+	rad rad scale
+	0 0 1 90 270 arc
+	tMatrix setmatrix
+	lrx rad sub lry rad sub translate
+	rad rad scale
+	0 0 1 270 90 arc
+	tMatrix setmatrix
+	closepath
+	} bdef
+/FlrRR {
+	MlrRR stroke } bdef
+/PlrRR {
+	MlrRR fill } bdef
+
+/MtbRR {
+	/lry xdef
+	/lrx xdef
+	/uly xdef
+	/ulx xdef
+	/rad lrx ulx sub 2 div def
+	newpath
+	tMatrix currentmatrix pop
+	ulx rad add uly rad add translate
+	rad rad scale
+	0 0 1 180 360 arc
+	tMatrix setmatrix
+	lrx rad sub lry rad sub translate
+	rad rad scale
+	0 0 1 0 180 arc
+	tMatrix setmatrix
+	closepath
+	} bdef
+/FtbRR {
+	MtbRR stroke } bdef
+/PtbRR {
+	MtbRR fill } bdef
+
+currentdict end def
+%%EndProlog
+
+%%BeginSetup
+MathWorks begin
+
+0 cap
+
+end
+%%EndSetup
+
+%%Page: 1 1
+%%BeginPageSetup
+%%PageBoundingBox:   120   157   499   641
+MathWorks begin
+bpage
+%%EndPageSetup
+
+%%BeginObject: obj1
+bplot
+
+/dpi2point 12 def
+landscapeMode 6264 8196 csm
+
+  504   272  5804  4542 rc
+89 dict begin %Colortable dictionary
+/c0 { 0 0 0 sr} bdef
+/c1 { 1 1 1 sr} bdef
+/c2 { 1 0 0 sr} bdef
+/c3 { 0 1 0 sr} bdef
+/c4 { 0 0 1 sr} bdef
+/c5 { 1 1 0 sr} bdef
+/c6 { 1 0 1 sr} bdef
+/c7 { 0 1 1 sr} bdef
+1 j
+1 sg
+   0    0 6918 5186 rf
+6 w
+0 4225 5359 0 0 -4225 899 4613 4 MP
+PP
+-5359 0 0 4225 5359 0 0 -4225 899 4613 5 MP stroke
+4 w
+DO
+SO
+6 w
+0 sg
+ 899 4613 mt 6258 4613 L
+ 899  388 mt 6258  388 L
+ 899 4613 mt  899  388 L
+6258 4613 mt 6258  388 L
+ 899 4613 mt 6258 4613 L
+ 899 4613 mt  899  388 L
+ 993 4613 mt  993 4559 L
+ 993  388 mt  993  442 L
+%%IncludeResource: font Helvetica
+/Helvetica /ISOLatin1Encoding 120 FMSR
+
+ 843 4759 mt 
+(0.462) s
+1603 4613 mt 1603 4559 L
+1603  388 mt 1603  442 L
+1453 4759 mt 
+(0.464) s
+2212 4613 mt 2212 4559 L
+2212  388 mt 2212  442 L
+2062 4759 mt 
+(0.466) s
+2821 4613 mt 2821 4559 L
+2821  388 mt 2821  442 L
+2671 4759 mt 
+(0.468) s
+3431 4613 mt 3431 4559 L
+3431  388 mt 3431  442 L
+3315 4759 mt 
+(0.47) s
+4040 4613 mt 4040 4559 L
+4040  388 mt 4040  442 L
+3890 4759 mt 
+(0.472) s
+4650 4613 mt 4650 4559 L
+4650  388 mt 4650  442 L
+4500 4759 mt 
+(0.474) s
+5259 4613 mt 5259 4559 L
+5259  388 mt 5259  442 L
+5109 4759 mt 
+(0.476) s
+5869 4613 mt 5869 4559 L
+5869  388 mt 5869  442 L
+5719 4759 mt 
+(0.478) s
+ 899 4500 mt  953 4500 L
+6258 4500 mt 6204 4500 L
+ 561 4544 mt 
+(-0.07) s
+ 899 4121 mt  953 4121 L
+6258 4121 mt 6204 4121 L
+ 561 4165 mt 
+(-0.06) s
+ 899 3742 mt  953 3742 L
+6258 3742 mt 6204 3742 L
+ 561 3786 mt 
+(-0.05) s
+ 899 3363 mt  953 3363 L
+6258 3363 mt 6204 3363 L
+ 561 3407 mt 
+(-0.04) s
+ 899 2984 mt  953 2984 L
+6258 2984 mt 6204 2984 L
+ 561 3028 mt 
+(-0.03) s
+ 899 2605 mt  953 2605 L
+6258 2605 mt 6204 2605 L
+ 561 2649 mt 
+(-0.02) s
+ 899 2226 mt  953 2226 L
+6258 2226 mt 6204 2226 L
+ 561 2270 mt 
+(-0.01) s
+ 899 1847 mt  953 1847 L
+6258 1847 mt 6204 1847 L
+ 798 1891 mt 
+(0) s
+ 899 1468 mt  953 1468 L
+6258 1468 mt 6204 1468 L
+ 631 1512 mt 
+(0.01) s
+ 899 1090 mt  953 1090 L
+6258 1090 mt 6204 1090 L
+ 631 1134 mt 
+(0.02) s
+ 899  711 mt  953  711 L
+6258  711 mt 6204  711 L
+ 631  755 mt 
+(0.03) s
+ 899 4613 mt 6258 4613 L
+ 899  388 mt 6258  388 L
+ 899 4613 mt  899  388 L
+6258 4613 mt 6258  388 L
+gs 899 388 5360 4226 rc
+/c8 { 0.000000 0.000000 1.000000 sr} bdef
+c8
+30 -4 30 -4 31 -5 30 -4 31 -4 30 -4 30 -4 31 -5 
+30 -4 31 -4 30 -4 31 -4 30 -4 31 -5 30 -4 31 -4 
+30 -4 31 -4 30 -4 31 -4 30 -4 31 -4 30 -4 30 -4 
+31 -4 30 -4 31 -4 30 -4 31 -4 30 -4 31 -3 30 -4 
+31 -4 30 -4 31 -3 30 -4 31 -4 30 -3 31 -4 30 -3 
+30 -4 31 -3 30 -4 31 -3 30 -3 31 -3 30 -4 31 -3 
+30 -3 31 -3 30 -3 31 -2 30 -3 31 -3 30 -2 31 -3 
+30 -2 30 -2 31 -2 30 -1 31 -1 30 0 31 1 30 5 
+31 11 30 27 31 51 30 75 31 80 30 83 31 123 30 186 
+31 200 30 153 30 105 31 74 30 57 31 46 30 39 31 36 
+30 32 31 30 30 28 31 27 30 27 31 26 30 26 31 27 
+30 26 31 27 30 27 30 28 31 29 30 30 31 31 30 32 
+31 35 30 36 31 38 30 41 31 45 30 47 31 52 30 58 
+31 63 30 71 31 79 30 90 31 103 30 114 30 127 31 133 
+30 132 31 108 30 6 31 -499 30 -1274 31 -439 30 -114 31 -54 
+30 -33 31 -23 30 -17 31 -14 30 -11 31 -10 30 -9 30 -7 
+31 -7 30 -6 31 -6 30 -5 31 -5 30 -5 31 -4 30 -4 
+31 -4 30 -4 31 -4 30 -3 31 -4 30 -3 31 -3 30 -3 
+30 -3 31 -3 30 -3 31 -3 30 -2 31 -3 30 -3 31 -2 
+30 -3 31 -2 30 -3 31 -2 30 -2 31 -3 30 -2 31 -2 
+30 -3 30 -2 31 -2 30 -2 31 -3 30 -2 31 -2 30 -2 
+31 -2 30 -2 31 -2 30 -2 31 -2 30 -3 31 -2 30 -2 
+31 -2 30 -2 30 -2 31 -2 30 -2 31 -2 30 -2 31 -2 
+30 -2 31 -2 30 -2 31 -2 30 -3 31 -2 30 -2 31 -2 
+30 -2 31 -2 30 -2 30 -2 31 -3 30 -2 31 -2 30 -2 
+31 -2 30 -2 31 -3 30 -2 31 -2 30 -2 31 -3 30 -2 
+31 -2 30 -3 31 -2 30 -2 30 -3 31 -2 30 -3 31 -2 
+30 -3 31 -2 30 -3 31 -2 30 -3 31 -2 30 -3 31 -3 
+30 -2 31 -3 30 -3 31 -2 30 -3 30 -3 31 -3 30 -3 
+31 -3 29 -2 31 -3 30 -3 28 -3 -100 3823 238 MP stroke
+/c9 { 0.000000 0.500000 0.000000 sr} bdef
+c9
+30 0 30 0 31 0 30 -1 31 0 30 0 30 0 31 0 
+30 0 31 0 30 0 31 0 30 0 31 0 30 0 31 0 
+30 0 31 0 30 0 31 0 30 0 31 0 30 0 30 0 
+31 0 30 0 31 0 30 0 31 0 30 0 31 0 30 0 
+31 0 30 -1 31 0 30 0 31 0 30 0 31 0 30 0 
+30 0 31 0 30 0 31 0 30 0 31 0 30 0 31 0 
+30 0 31 0 30 0 31 0 30 0 31 0 30 0 31 0 
+30 0 30 0 31 1 30 1 31 2 30 6 31 16 30 43 
+31 110 30 282 31 616 30 636 31 332 30 140 31 79 30 63 
+31 55 30 52 30 48 31 48 30 46 31 46 30 46 31 46 
+30 47 31 48 30 48 31 50 30 52 31 53 30 56 31 57 
+30 60 31 62 30 65 30 67 31 70 30 73 31 75 30 77 
+31 78 30 79 31 76 30 69 31 47 30 -26 31 -272 30 -908 
+31 -1064 30 -670 31 -471 30 -288 31 -156 30 -67 30 -27 31 -9 
+30 -3 31 -1 30 -1 31 -1 30 -1 31 0 30 -1 31 -1 
+30 0 31 -1 30 0 31 -1 30 -1 31 0 30 -1 30 0 
+31 -1 30 0 31 -1 30 0 31 -1 30 -1 31 0 30 -1 
+31 0 30 -1 31 0 30 -1 31 0 30 -1 31 -1 30 0 
+30 -1 31 0 30 -1 31 0 30 -1 31 0 30 -1 31 0 
+30 -1 31 0 30 -1 31 0 30 -1 31 -1 30 0 31 -1 
+30 0 30 -1 31 0 30 -1 31 0 30 -1 31 0 30 0 
+31 -1 30 0 31 -1 30 0 31 -1 30 0 31 -1 30 0 
+31 -1 30 0 30 -1 31 0 30 -1 31 0 30 0 31 -1 
+30 0 31 -1 30 0 31 0 30 -1 31 0 30 -1 31 0 
+30 0 31 -1 30 0 30 -1 31 0 30 0 31 -1 30 0 
+31 0 30 -1 31 0 30 0 31 -1 30 0 31 0 30 -1 
+31 0 30 0 31 -1 30 0 30 0 31 -1 30 0 31 0 
+30 0 31 -1 30 0 31 0 30 -1 31 0 30 0 31 0 
+30 -1 31 0 30 0 31 0 30 0 30 -1 31 0 30 0 
+31 0 29 0 31 -1 30 0 28 0 -100 4492 238 MP stroke
+/c10 { 1.000000 0.000000 0.000000 sr} bdef
+c10
+30 -4 30 -4 31 -4 30 -5 31 -4 30 -4 30 -4 31 -5 
+30 -4 31 -4 30 -5 31 -4 30 -4 31 -4 30 -5 31 -4 
+30 -4 31 -4 30 -4 31 -4 30 -4 31 -5 30 -4 30 -4 
+31 -4 30 -4 31 -3 30 -4 31 -4 30 -4 31 -4 30 -3 
+31 -4 30 -3 31 -4 30 -3 31 -3 30 -4 31 -3 30 -3 
+30 -3 31 -3 30 -2 31 -3 30 -2 31 -2 30 -2 31 -2 
+30 -2 31 -1 30 -1 31 -1 30 0 31 0 30 1 31 1 
+30 2 30 3 31 4 30 6 31 7 30 10 31 15 30 24 
+31 45 30 100 31 240 30 403 31 373 30 228 31 137 30 92 
+31 66 30 52 30 44 31 40 30 38 31 35 30 34 31 34 
+30 32 31 33 30 32 31 32 30 32 31 32 30 33 31 32 
+30 34 31 33 30 34 30 35 31 36 30 37 31 38 30 38 
+31 40 30 42 31 42 30 44 31 46 30 48 31 49 30 51 
+31 52 30 54 31 56 30 57 31 57 30 57 30 54 31 50 
+30 40 31 14 30 -62 31 -405 30 -1197 31 -680 30 -177 31 -77 
+30 -45 31 -30 30 -22 31 -18 30 -15 31 -12 30 -11 30 -9 
+31 -9 30 -7 31 -7 30 -7 31 -6 30 -5 31 -6 30 -5 
+31 -5 30 -4 31 -4 30 -5 31 -4 30 -3 31 -4 30 -4 
+30 -3 31 -4 30 -3 31 -3 30 -3 31 -3 30 -3 31 -3 
+30 -3 31 -3 30 -3 31 -2 30 -3 31 -3 30 -2 31 -3 
+30 -2 30 -3 31 -2 30 -3 31 -2 30 -3 31 -2 30 -2 
+31 -3 30 -2 31 -2 30 -2 31 -3 30 -2 31 -2 30 -2 
+31 -2 30 -3 30 -2 31 -2 30 -2 31 -2 30 -3 31 -2 
+30 -2 31 -2 30 -2 31 -2 30 -2 31 -3 30 -2 31 -2 
+30 -2 31 -2 30 -2 30 -3 31 -2 30 -2 31 -2 30 -2 
+31 -3 30 -2 31 -2 30 -2 31 -3 30 -2 31 -2 30 -2 
+31 -3 30 -2 31 -2 30 -3 30 -2 31 -2 30 -3 31 -2 
+30 -3 31 -2 30 -3 31 -2 30 -3 31 -2 30 -3 31 -2 
+30 -3 31 -3 30 -2 31 -3 30 -3 30 -2 31 -3 30 -3 
+31 -3 29 -3 31 -3 30 -2 28 -3 -100 3682 238 MP stroke
+
+gr 
+c10
+
+end
+
+eplot
+%%EndObject
+
+epage
+end
+
+showpage
+
+%%Trailer
+%%BoundingBox:   120   157   499   641
+%%Pages: 001
+%%EOF

@@ -1,0 +1,45 @@
+# 10 step inject:
+#   Injects constant current values for durations of time into the soma.  For
+#   10 iterations, it injects path_inject# for path_injectT# seconds, where #
+#   varies from 1...10.
+
+# Should we use HSolve?  A booean to tell us so.
+
+tenstepinject_useHSolve    int              1
+
+# The path to use to set up Hsolve and what HSolve should solve.
+
+tenstepinject_HSpath       str              /cell/solve
+tenstepinject_HSsolve      str              /cell/##[][TYPE=compartment]
+
+# What integration method should we use?  Be sure to choose a sensible one.
+
+tenstepinject_intmeth      int             11
+
+# What path should we inject at?
+
+tenstepinject_path         str            /cell/soma
+
+# and now the parameters
+
+path_injectT1             float           0.3
+path_injectT2             float            30
+path_injectT3             float            10
+path_injectT4             float            10
+path_injectT5             float            10
+path_injectT6             float            10
+path_injectT7             float            10
+path_injectT8             float            10
+path_injectT9             float            10
+path_injectT10            float            10
+path_inject1              float      -0.10e-9
+path_inject2              float      -0.00e-9
+path_inject3              float      -0.05e-9
+path_inject4              float      -0.00e-9
+path_inject5              float       0.05e-9
+path_inject6              float       0.10e-9
+path_inject7              float       0.15e-9
+path_inject8              float       0.20e-9
+path_inject9              float       0.10e-9
+path_inject10             float       0.00e-9
+

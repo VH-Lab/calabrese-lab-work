@@ -1,0 +1,15 @@
+# Single out writes the voltage of a single compartment to a file.  Optionally,
+# it also writes out the membrane current, and the conductances of each ion
+# channel.  The output is written to an ASCII file with time in the first
+# column, Vm in the second, and the optional currents in the following columns.
+
+singleout_output_path                str             /cell/soma
+
+# output_current is a boolean (0=false,1=true) of whether to output membrane I
+singleout_output_current             int             1
+
+# output_conductances is a boolean of whether to output channel conductances
+singleout_output_conductances        int             1
+
+# clock_number is the GENESIS clock number to use
+singleout_clock_number               int             2
